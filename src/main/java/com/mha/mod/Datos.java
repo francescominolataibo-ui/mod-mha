@@ -29,7 +29,13 @@ public class Datos extends PersistentState {
     }
 
     public int bajas(UUID id) { return jugador(id).getInt("bajas"); }
+    public int personaje(UUID id) { return Math.floorMod(jugador(id).getInt("personaje"), Personaje.TODOS.size()); }
+    public boolean tieneLibro(UUID id) { return jugador(id).getBoolean("libro"); }
+    public int modo(UUID id) { return jugador(id).getInt("modo"); }
     public int don(UUID id) { return jugador(id).getInt("don"); }
-    public void setBajas(UUID id, int n) { jugador(id).putInt("bajas", n); markDirty(); }
+    public void setModo(UUID id, int n) { jugador(id).putInt("modo", n); jugador(id).putInt("don", 0); markDirty(); }
     public void setDon(UUID id, int n) { jugador(id).putInt("don", n); markDirty(); }
+    public void setBajas(UUID id, int n) { jugador(id).putInt("bajas", n); markDirty(); }
+    public void setPersonaje(UUID id, int n) { jugador(id).putInt("personaje", n); markDirty(); }
+    public void marcarLibro(UUID id) { jugador(id).putBoolean("libro", true); markDirty(); }
 }

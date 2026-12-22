@@ -1,7 +1,3 @@
-MHA etapa 1 (Fabric 1.20.1, Java 17). SIN COMPILAR NI PROBAR.
-Compilar en PC: instalar JDK 17 y Gradle 8.8, abrir una terminal en esta carpeta y ejecutar: gradle build
-O subir el contenido a un repositorio de GitHub (incluida la carpeta .github) y bajar el .jar desde Actions.
-El .jar queda en build/libs (usar el que NO termina en -sources) y va en mods junto con Fabric API.
-En el juego: libro y huevo en la pestaña de herramientas. Tecla R usa el don.
-Prueba rápida (con trucos): /mha bajas 70
-Pasar One For All: elegirlo en el libro, mirar a otro jugador y usar Shift + R.
+MHA 0.3 (Fabric 1.20.1). Sin compilar ni probar.
+X: rueda. R: usar. /mha bajas 70 desbloquea todo.
+Estructuras: /mha construir ua | ciudad | guarida | usj

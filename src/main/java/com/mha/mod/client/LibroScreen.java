@@ -1,7 +1,7 @@
 package com.mha.mod.client;
 
-import com.mha.mod.Don;
 import com.mha.mod.MhaMod;
+import com.mha.mod.Personaje;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.minecraft.client.gui.DrawContext;
@@ -11,34 +11,40 @@ import net.minecraft.network.PacketByteBuf;
 import net.minecraft.text.Text;
 
 public class LibroScreen extends Screen {
-    private final int bajas;
+    private static final int POR_PAGINA = 21;
+    private final int actual;
+    private int pagina;
 
-    public LibroScreen(int bajas) {
-        super(Text.literal("Libro de Dones: Deku"));
-        this.bajas = bajas;
+    public LibroScreen(int actual) {
+        super(Text.literal("Libro de Dones: elegí tu personaje"));
+        this.actual = actual;
+        this.pagina = actual / POR_PAGINA;
     }
 
     @Override
     protected void init() {
-        for (Don don : Don.values()) {
-            boolean libre = bajas >= don.bajas;
-            String texto = libre ? don.nombre : don.nombre + " - faltan " + (don.bajas - bajas);
-            ButtonWidget b = ButtonWidget.builder(Text.literal(texto), x -> {
+        int paginas = (Personaje.TODOS.size() + POR_PAGINA - 1) / POR_PAGINA;
+        int inicio = pagina * POR_PAGINA;
+        for (int i = inicio; i < Math.min(inicio + POR_PAGINA, Personaje.TODOS.size()); i++) {
+            int indice = i, pos = i - inicio;
+            String nombre = (i == actual ? "> " : "") + Personaje.TODOS.get(i).nombre();
+            addDrawableChild(ButtonWidget.builder(Text.literal(nombre), x -> {
                 PacketByteBuf buf = PacketByteBufs.create();
-                buf.writeInt(don.ordinal());
+                buf.writeInt(indice);
                 ClientPlayNetworking.send(MhaMod.ELEGIR, buf);
                 close();
-            }).dimensions(width / 2 - 130, 35 + don.ordinal() * 22, 260, 20).build();
-            b.active = libre;
-            addDrawableChild(b);
+            }).dimensions(width / 2 - 183 + (pos % 3) * 123, 28 + (pos / 3) * 22, 120, 20).build());
         }
+        addDrawableChild(ButtonWidget.builder(Text.literal("Siguiente página (" + (pagina + 1) + "/" + paginas + ")"), x -> {
+            pagina = (pagina + 1) % paginas;
+            clearAndInit();
+        }).dimensions(width / 2 - 90, 188, 180, 20).build());
     }
 
     @Override
     public void render(DrawContext c, int mx, int my, float delta) {
         renderBackground(c);
-        c.drawCenteredTextWithShadow(textRenderer, title, width / 2, 10, 0xFFFFFF);
-        c.drawCenteredTextWithShadow(textRenderer, "Villanos derrotados: " + bajas, width / 2, 22, 0x55FF55);
+        c.drawCenteredTextWithShadow(textRenderer, title, width / 2, 12, 0xFFFFFF);
         super.render(c, mx, my, delta);
     }
 
